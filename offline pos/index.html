@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Offline POS</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- nav Bar -->
+    <header class="topbar">
+      <a href="index.html" class="logo">Offline POS</a>
+      <button class="theme-btn"><i class="fa-regular fa-moon"></i> Dark</button>
+    </header>
+
+    <!-- Layout -->
+    <div class="layout">
+      <!-- Sidebar -->
+      <section class="sidebar">
+        <ul>
+          <li class="nav-product active">
+            <i class="fa-solid fa-box"></i>
+            <span>Product List</span>
+          </li>
+
+          <li class="nav-purchase">
+            <i class="fa-solid fa-receipt"></i>
+            <span>Purchase List</span>
+          </li>
+
+          <li class="nav-sale">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>New Sale</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Main Content -->
+      <section class="main">
+        <div id="product-list">
+          <div class="page-header">
+            <h2>Product List</h2>
+            <button class="add-btn">
+              <i class="fa-solid fa-plus"></i> Add Product
+            </button>
+          </div>
+
+          <!-- Table Card -->
+          <div class="table-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Sl No</th>
+                  <th>Product Name</th>
+                  <th>Description</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td colspan="6" class="empty-text">
+                    No products yet. Add your first product to get started.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- PURCHASE LIST -->
+      
+        <div id="purchase-list" style="display: none">
+          <h2 class="page-title">Purchase History</h2>
+
+          <div id="purchase-container"></div>
+        </div>
+
+        <!--new sale-->
+
+        <div id="new-sale" style="display: none">
+          <h2 class="page-title">New Sale</h2>
+
+          <div class="sale-layout">
+            <!-- LEFT SIDE -->
+            <div class="sale-card">
+              <h3>Product Selection</h3>
+
+              <label>Select Product</label>
+              <select id="sale-product-select">
+                <option value="">Choose a product...</option>
+              </select>
+
+              <label>Product Price</label>
+              <input type="text" id="sale-product-price" readonly />
+
+              <label>Quantity</label>
+              <input type="number" id="sale-quantity" value="1" min="1" />
+
+              <button class="add-cart-btn">Add to Cart</button>
+            </div>
+
+            <!-- RIGHT SIDE -->
+            <div class="sale-card">
+              <h3>Sales Summary</h3>
+
+              <div class="summary-header">
+                <span>Product</span>
+                <span>Price</span>
+                <span>Qty</span>
+                <span>Total</span>
+              </div>
+
+              <div id="cart-items"></div>
+
+              <div id="empty-cart" class="empty-cart">Cart is empty</div>
+
+              <div id="summary-footer" style="display: none">
+                <div class="cart-total">
+                  Total: <span id="grand-total">0</span> BDT
+                </div>
+
+                <button id="payment-btn" class="payment-btn">
+                  Go To Payment
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PAYMENT PAGE -->
+        <div id="payment-page" style="display: none">
+          <h2 class="page-title">Payment</h2>
+
+          <div class="sale-card">
+            <h3>Customer Information</h3>
+
+            <label>Customer Name</label>
+            <input
+              type="text"
+              id="customer-name"
+              placeholder="Enter customer name"
+            />
+
+            <h3 style="margin-top: 20px">Order Summary</h3>
+
+            <div id="payment-items"></div>
+
+            <div class="cart-total">
+              Total: <span id="payment-total">0</span> BDT
+            </div>
+
+            <label style="margin-top: 15px">Payment Method</label>
+            <select id="payment-method">
+              <option value="Cash">Cash</option>
+              <option value="Card">Card</option>
+              <option value="Bkash">Bkash</option>
+            </select>
+
+            <button id="confirm-payment-btn" class="payment-btn">
+              Confirm Payment
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!--model-->
+    <div id="add-product-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>Add New Product</h3>
+          <span class="close-modal">&times;</span>
+        </div>
+
+        <div class="modal-body">
+          <label>Product Name *</label>
+          <input
+            type="text"
+            id="product-name"
+            placeholder="Enter product name"
+          />
+
+          <label>Description</label>
+          <textarea
+            id="product-description"
+            placeholder="Enter product description"
+          ></textarea>
+
+          <div class="row">
+            <div>
+              <label>Price (BDT) *</label>
+              <input type="number" id="product-price" placeholder="0.00" />
+            </div>
+
+            <div>
+              <label>Stock Quantity *</label>
+              <input type="number" id="product-stock" placeholder="0" />
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button class="cancel-btn">Cancel</button>
+            <button class="save-btn">Add Product</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
