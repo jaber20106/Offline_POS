@@ -274,13 +274,15 @@ addToCartBtn.onclick = function () {
     return;
   }
 
-  cart.push({
-    name,
-    price,
-    qty,
-    total: price * qty,
-  });
+const productId = Number(saleSelect.value);
 
+cart.push({
+  id: productId,
+  name,
+  price,
+  qty,
+  total: price * qty,
+});
   renderCart();
 };
 
@@ -369,6 +371,24 @@ confirmPaymentBtn.addEventListener("click", function () {
   let total = 0;
   cart.forEach((item) => (total += item.total));
 
+  // STOCK UPDATE
+  const productTx = db.transaction("products", "readwrite");
+  const productStore = productTx.objectStore("products");
+
+  cart.forEach((item) => {
+    const req = productStore.get(item.id);
+
+    req.onsuccess = function () {
+      const product = req.result;
+
+      if (product) {
+        product.stock = product.stock - item.qty;
+        productStore.put(product);
+      }
+    };
+  });
+
+  // SAVE PURCHASE
   const tx = db.transaction("purchases", "readwrite");
   const store = tx.objectStore("purchases");
 
@@ -393,6 +413,8 @@ confirmPaymentBtn.addEventListener("click", function () {
     purchaseList.style.display = "block";
 
     loadPurchases();
+    loadProducts();
+    loadProductsForSale();
   };
 });
 
